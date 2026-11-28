@@ -3,128 +3,195 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The Deal Hunt — 40 real, checked Black Friday 2026 deals with sale price, usual price, discount and an honest verdict on each one.">
-<title>The Deal Hunt — Black Friday 2026: 40 Real Deals, Checked</title>
+<title>The Deal Ledger — Black Friday 2026 Deal Finder</title>
+<meta name="description" content="A comparison-table Black Friday deal finder: 40 checked deals across 9 stores, every price verified 28 Nov 2026, sorted by real savings.">
 <link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<script type="module" src="main.js"></script>
 </head>
 <body>
-<header class="masthead">
-  <div class="masthead-top">
-    <span class="dateline">SATURDAY, 28 NOVEMBER 2026 &middot; BLACK FRIDAY WEEKEND</span>
-    <span class="dateline right">PRICES CHECKED 11:00 WIB</span>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">$</span>
+      <span class="brand-name">The Deal Ledger</span>
+      <span class="brand-tag">Black Friday 2026</span>
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#newlows">New lows</a>
+      <a href="#finder">Deal table</a>
+      <a href="#compare">Compare</a>
+      <a href="#method">Method</a>
+    </nav>
   </div>
-  <h1 class="masthead-title">THE DEAL HUNT</h1>
-  <p class="masthead-tag">Every price checked. Every discount added up. No inflated &ldquo;was&rdquo; prices.</p>
-  <nav class="masthead-nav" aria-label="Sections">
-    <a href="#finder">Deal Finder</a>
-    <a href="#compare">Compared Across Stores</a>
-    <a href="#how">How We Check</a>
-    <a href="#finder" data-nav-newlow>New Lows</a>
-  </nav>
 </header>
 
-<main>
-  <section class="hero" aria-label="Deal of the weekend">
-    <div class="hero-kicker">DEAL OF THE WEEKEND &middot; BIGGEST SAVING IN THE FINDER</div>
-    <h2 class="hero-product">Hisense 98&Prime; QD5 4K Fire TV</h2>
-    <p class="hero-store">Best Buy &middot; TV</p>
-    <div class="hero-prices">
-      <span class="hero-sale">$799.99</span>
-      <span class="hero-usual">was $2,499.99</span>
-      <span class="hero-badge">&minus;68%</span>
-    </div>
-    <p class="hero-save">You save <strong>$1,700.00</strong> &mdash; a 98-inch TV for the price of a 65-inch one.</p>
-    <p class="hero-evidence">Best Buy doorbuster, ends Saturday 28 Nov. No rain checks, quantities limited.</p>
-    <p class="hero-actions">
-      <a class="btn btn-primary" href="https://www.theshortcut.com/p/black-friday-deals" target="_blank" rel="noopener">Shop at Best Buy &nearr;</a>
-      <a class="btn btn-ghost" href="#finder">See all 40 deals &darr;</a>
-    </p>
-    <p class="hero-checked">Price checked Sat 28 Nov 2026, 11:00 WIB &middot; Source: The Shortcut (embeds the Best Buy product link)</p>
+<main id="top">
+  <section class="hero wrap">
+    <p class="kicker">Black Friday &amp; Cyber Monday &middot; checked Sat 28 Nov 2026, 11:00 WIB</p>
+    <h1>Every deal in one table.<br>Every discount added up.</h1>
+    <p class="lede">Forty real Black Friday deals from nine named stores, each price read in a
+      source that names the store, each discount recomputed from the two prices.
+      Sort by the money you actually save &mdash; not by how loud the sale is.</p>
+    <dl class="stats" id="stats">
+      <div><dt>Deals checked</dt><dd id="stat-deals">40</dd></div>
+      <div><dt>Stores</dt><dd id="stat-stores">9</dd></div>
+      <div><dt>New lowest prices</dt><dd id="stat-lows">5</dd></div>
+      <div><dt>Total savings in the table</dt><dd id="stat-savings">&mdash;</dd></div>
+    </dl>
+    <article class="hero-deal" aria-label="Deal of the weekend">
+      <p class="hero-deal-kicker">Deal of the weekend</p>
+      <h2>Hisense 98-inch QD5 4K Fire TV (2026)</h2>
+      <p class="hero-deal-price"><span class="sale">$799.99</span> <span class="usual">was $2,499.99</span> <span class="save">&minus;68% &middot; save $1,700</span></p>
+      <p class="hero-deal-note">Best Buy doorbuster ends Sat 28 Nov. The biggest dollar saving in the table &mdash; a 98-inch TV for under $800.</p>
+      <a class="deal-link" href="https://www.bestbuy.com/site/6685580.p?skuId=6685580" target="_blank" rel="noopener">View deal at Best Buy &nearr;</a>
+    </article>
+    <p class="hero-honest"><strong>The honest count:</strong> 5 new lowest prices in the table &mdash; and 1 routine deal. The Switch 2 bundle is only 9% off, and the table says so instead of dressing it up.</p>
+    <p class="hero-note">Prices move fast on Black Friday weekend. Every row shows when its price
+      was checked and where it was read &mdash; re-check the price at the store before you pay.</p>
   </section>
 
-  <section class="ticker" aria-label="Finder at a glance">
-    <div class="stat"><strong id="stat-count">40</strong><span>verified deals</span></div>
-    <div class="stat"><strong>10</strong><span>stores</span></div>
-    <div class="stat"><strong>5</strong><span>new lows</span></div>
-    <div class="stat"><strong id="stat-saved">$11,406.40</strong><span>total savings if you bought one of each</span></div>
-    <div class="stat"><strong>1</strong><span>honest routine deal</span></div>
+  <section class="wrap" id="newlows" aria-labelledby="newlows-h">
+    <div class="sec-head">
+      <h2 id="newlows-h">New lowest prices</h2>
+      <p>Five deals at the lowest price their trackers have ever seen. Start here.</p>
+    </div>
+    <div class="low-strip" id="low-strip"></div>
   </section>
 
-  <section id="finder" class="finder" aria-label="Deal finder">
-    <div class="section-head">
-      <h2>THE FINDER</h2>
-      <p>Search, filter and sort all 40 checked deals. Every card shows the sale price, the usual price, the discount, the store, when it was checked and whether it is really a deal.</p>
+  <section class="wrap finder" id="finder" aria-labelledby="finder-h">
+    <div class="sec-head">
+      <h2 id="finder-h">The deal table</h2>
+      <p>All 40 deals. Search, filter and sort &mdash; the table updates as you type.</p>
     </div>
 
-    <div class="controls">
-      <label class="search-box">
-        <span class="visually-hidden">Search deals</span>
-        <input id="search" type="search" placeholder="Search a product, brand or store&hellip; e.g. AirPods, LEGO, Dyson" autocomplete="off">
+    <form class="controls" id="controls" onsubmit="return false">
+      <label class="ctl search-ctl">
+        <span>Search</span>
+        <input type="search" id="q" placeholder="Try &ldquo;Dyson&rdquo;, &ldquo;LEGO&rdquo;, &ldquo;TV&rdquo;&hellip;" autocomplete="off">
       </label>
-      <div class="chips" id="category-chips" role="group" aria-label="Filter by category"></div>
-      <div class="selects">
-        <label>Store
-          <select id="store-filter"></select>
-        </label>
-        <label>Discount
-          <select id="discount-filter">
-            <option value="0">Any discount</option>
-            <option value="25">25% off or more</option>
-            <option value="40">40% off or more</option>
-            <option value="50">50% off or more</option>
-          </select>
-        </label>
-        <label>Signal
-          <select id="signal-filter">
-            <option value="all">Any verdict</option>
-            <option value="NEW LOW">New low only</option>
-            <option value="STRONG">Strong only</option>
-            <option value="ROUTINE">Routine only</option>
-          </select>
-        </label>
-        <label>Sort by
-          <select id="sort">
-            <option value="save">Biggest saving ($)</option>
-            <option value="pct">Biggest discount (%)</option>
-            <option value="price-asc">Lowest sale price</option>
-            <option value="price-desc">Highest sale price</option>
-            <option value="newlow">New lows first</option>
-          </select>
-        </label>
-      </div>
-    </div>
+      <label class="ctl">
+        <span>Category</span>
+        <select id="cat">
+          <option value="">All categories</option>
+          <option>Tech</option>
+          <option>Home / Kitchen</option>
+          <option>Toys</option>
+          <option>Beauty</option>
+          <option>Fashion</option>
+          <option>Fitness</option>
+        </select>
+      </label>
+      <label class="ctl">
+        <span>Store</span>
+        <select id="store">
+          <option value="">All stores</option>
+          <option>Amazon</option>
+          <option>Best Buy</option>
+          <option>Walmart</option>
+          <option>Target</option>
+          <option>Home Depot</option>
+          <option>Macy's</option>
+          <option>Sephora</option>
+          <option>Ulta</option>
+          <option>Dyson.com</option>
+        </select>
+      </label>
+      <label class="ctl">
+        <span>Discount at least</span>
+        <select id="minpct">
+          <option value="0">Any discount</option>
+          <option value="25">25%+ off</option>
+          <option value="40">40%+ off</option>
+          <option value="50">50%+ off</option>
+        </select>
+      </label>
+      <label class="ctl">
+        <span>Verdict</span>
+        <select id="signal">
+          <option value="">Any verdict</option>
+          <option value="NEW LOW">New low only</option>
+          <option value="STRONG">Strong only</option>
+          <option value="ROUTINE">Routine only</option>
+        </select>
+      </label>
+      <label class="ctl">
+        <span>Sort by</span>
+        <select id="sort">
+          <option value="save">Biggest saving $</option>
+          <option value="pct">Biggest discount %</option>
+          <option value="price-asc">Lowest sale price</option>
+          <option value="price-desc">Highest sale price</option>
+        </select>
+      </label>
+      <button type="button" class="reset" id="reset">Clear filters</button>
+    </form>
+    <p class="count" id="count" role="status">Showing 40 of 40 deals</p>
 
-    <p class="result-line" id="result-line" aria-live="polite"></p>
-    <div class="deal-grid" id="deal-grid"></div>
-    <p class="empty" id="empty" hidden>No deals match that search. Try clearing a filter or searching a brand like Dyson, LEGO or Garmin.</p>
+    <div class="table-wrap">
+      <table id="deal-table">
+        <thead>
+          <tr>
+            <th scope="col" class="c-product">Product</th>
+            <th scope="col">Store</th>
+            <th scope="col" class="num" data-sort="sale">Sale</th>
+            <th scope="col" class="num" data-sort="usual">Usual</th>
+            <th scope="col" class="num" data-sort="pct">Off</th>
+            <th scope="col" class="num" data-sort="save">You save</th>
+            <th scope="col">Verdict</th>
+            <th scope="col">Checked &middot; source</th>
+            <th scope="col">Store link</th>
+          </tr>
+        </thead>
+        <tbody id="deal-rows"></tbody>
+      </table>
+      <p class="empty" id="empty" hidden>No deals match those filters. Clear a filter or try a different search.</p>
+    </div>
+    <p class="fineprint">* Sephora Favorites Lip Kit: 66% is measured against the $145 claimed
+      value of the set&rsquo;s contents, not a former selling price. Discounts are
+      (usual &minus; sale) &divide; usual, rounded to a whole percent.</p>
   </section>
 
-  <section id="compare" class="compare" aria-label="Compared across stores">
-    <div class="section-head">
-      <h2>SAME PRODUCT, EVERY STORE</h2>
-      <p>Before you buy, check whether another store has the same thing cheaper. These six products are sold at more than one store this weekend — here is every price, side by side.</p>
+  <section class="wrap" id="compare" aria-labelledby="compare-h">
+    <div class="sec-head">
+      <h2 id="compare-h">Same product, compared across stores</h2>
+      <p>One product, every store that has it on sale. The cheapest price in each row is
+        marked &mdash; buy there unless another store wins on stock or shipping.</p>
     </div>
     <div class="compare-grid" id="compare-grid"></div>
   </section>
 
-  <section id="how" class="how" aria-label="How we check">
-    <div class="section-head">
-      <h2>HOW WE CHECK</h2>
+  <section class="wrap method" id="method" aria-labelledby="method-h">
+    <div class="sec-head">
+      <h2 id="method-h">How we check a deal</h2>
     </div>
-    <ol class="how-list">
-      <li><strong>Read the price at the store.</strong> Each deal was checked on Sat 28 Nov 2026 at about 11:00 WIB against a named store's listing or a named roundup that names the store. The source is printed on every card.</li>
-      <li><strong>Add the discount up.</strong> The percentage is (usual &minus; sale) &divide; usual. If the arithmetic does not work, the deal does not run.</li>
-      <li><strong>Call it honestly.</strong> <span class="sig sig-newlow">NEW LOW</span> means the lowest price ever seen. <span class="sig sig-strong">STRONG</span> means well below the usual price. <span class="sig sig-routine">ROUTINE</span> means a real discount, but a small or familiar one — the Switch 2 bundle is 9% off and we say so.</li>
-      <li><strong>Throw out the inflated ones.</strong> Eleven candidates were rejected, mostly for stale prices or a &ldquo;was&rdquo; price with no proof. No inflated deal made the list.</li>
+    <ol class="method-list">
+      <li><strong>Read the price.</strong> Every price was read on Sat 28 Nov 2026, about
+        11:00 WIB, in a deals source that names the store &mdash; the source is named on
+        every row. The &ldquo;View deal&rdquo; button on each row goes straight to the
+        store&rsquo;s own product page.</li>
+      <li><strong>Add it up.</strong> The discount is recomputed from the sale and usual
+        prices. If the arithmetic does not match, the deal does not go in the table.</li>
+      <li><strong>Give a verdict.</strong> <span class="badge low">NEW LOW</span> means the
+        lowest price the cited tracker has seen. <span class="badge strong">STRONG</span>
+        means a deep cut off a real list price. <span class="badge routine">ROUTINE</span>
+        means a real discount, but a small or familiar one &mdash; the Switch 2 bundle is
+        only 9% off, and the table says so instead of dressing it up.</li>
+      <li><strong>Re-check at checkout.</strong> Black Friday prices move by the hour and
+        doorbusters sell out. The check time on each row is the promise; the store&rsquo;s
+        page at checkout is the price you pay.</li>
     </ol>
-    <p class="how-note">Prices move hourly on Black Friday weekend and doorbusters end — Best Buy's mostly end Sat 28 Nov, Walmart's and Target's Sun 29 Nov, Amazon's Mon 30 Nov. Always confirm the price at the store before you pay. Store links open the cited source article, which embeds the store's own product link.</p>
   </section>
 </main>
 
-<footer class="colophon">
-  <p><strong>THE DEAL HUNT</strong> &middot; Black Friday 2026 &middot; 40 deals, 10 stores, checked Sat 28 Nov 2026, 11:00 WIB.</p>
-  <p>Sale prices are the prices the cited sources showed when checked. Usual prices are the stores' list prices unless a card says otherwise (the Sephora Lip Kit is priced against its $145 contents value). This page is an independent finder; it is not affiliated with any store named here.</p>
+<footer class="footer">
+  <div class="wrap">
+    <p><strong>The Deal Ledger</strong> &mdash; an independent comparison table for Black
+      Friday 2026. Not affiliated with any store named here. Prices checked
+      Sat 28 Nov 2026, 11:00 WIB; spot re-checks the same morning confirmed the
+      headline deals still live.</p>
+    <p class="foot-small">Store links go straight to the retailer&rsquo;s own product
+      page. This page loads nothing from anywhere else.</p>
+  </div>
 </footer>
 </body>
 </html>

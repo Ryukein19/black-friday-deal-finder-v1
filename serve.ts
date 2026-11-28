@@ -1,8 +1,8 @@
-// serve.ts — a tiny static server for local testing only.
-// Serves app/ at http://localhost:8080 (or --port <n>). Standard library
-// only; it sends the MIME types a browser needs and refuses any path
-// that escapes app/. Not a server for the internet.
-
+// Tiny static server for local testing of app/ (Node 22, standard library
+// only). Run `node serve.ts` and open http://localhost:8080
+// (`--port <n>` for another port). Development convenience only: it serves
+// files under app/, refuses anything outside it, and sends the MIME types
+// a browser needs.
 import { createReadStream, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize, resolve, sep } from "node:path";
@@ -10,10 +10,9 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(fileURLToPath(new URL("./app", import.meta.url)));
 const args = process.argv.slice(2);
-const portFlag = args.indexOf("--port");
-const wanted = portFlag === -1 ? 8080 : Number(args[portFlag + 1]);
-const port =
-  Number.isInteger(wanted) && wanted > 0 && wanted < 65536 ? wanted : 8080;
+const portIndex = args.indexOf("--port");
+const requested = portIndex === -1 ? 8080 : Number(args[portIndex + 1]);
+const port = Number.isInteger(requested) && requested > 0 && requested < 65536 ? requested : 8080;
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -21,10 +20,12 @@ const MIME = {
   ".mjs": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
   ".png": "image/png",
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
-  ".svg": "image/svg+xml",
+  ".webp": "image/webp",
+  ".ico": "image/x-icon",
 };
 
 createServer((request, response) => {
@@ -58,5 +59,5 @@ createServer((request, response) => {
   });
   createReadStream(file).pipe(response);
 }).listen(port, "127.0.0.1", () => {
-  console.log(`app/ is on http://localhost:${port}`);
+  console.log("app/ is on http://localhost:" + port);
 });

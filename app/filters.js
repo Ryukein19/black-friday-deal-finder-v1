@@ -1,71 +1,53 @@
-// filters.js — the finder's search, filter and sort rules.
-// Pure functions over the deal list, so each rule can be checked alone.
+// filters.js — search + category/store/discount/verdict filters, and the
+// URL query string that deep-links a filtered view (e.g. ?cat=Tech&min=50).
 
-export function formatPrice(n) {
-  const parts = n.toFixed(2).split(".");
-  return "$" + Number(parts[0]).toLocaleString("en-US") + "." + parts[1];
+export function readControls(doc) {
+  return {
+    q: doc.getElementById("q").value.trim().toLowerCase(),
+    cat: doc.getElementById("cat").value,
+    store: doc.getElementById("store").value,
+    minpct: Number(doc.getElementById("minpct").value || 0),
+    signal: doc.getElementById("signal").value,
+    sort: doc.getElementById("sort").value,
+  };
 }
 
-// A deal matches the search box when the query appears in its product,
-// store, category or tag. Empty query matches everything.
-export function matchesQuery(deal, query) {
-  const q = query.trim().toLowerCase();
-  if (!q) return true;
-  const hay = [deal.name, deal.store, deal.category, deal.tag, deal.signal]
-    .join(" ")
-    .toLowerCase();
-  return q.split(/\s+/).every((word) => hay.includes(word));
+export function applyFilters(deals, f) {
+  return deals.filter((d) => {
+    if (f.cat && d.cat !== f.cat) return false;
+    if (f.store && d.store !== f.store) return false;
+    if (d.pct < f.minpct) return false;
+    if (f.signal && d.signal !== f.signal) return false;
+    if (f.q) {
+      const hay = (d.product + " " + d.detail + " " + d.store + " " + d.cat + " " + d.evidence).toLowerCase();
+      if (!hay.includes(f.q)) return false;
+    }
+    return true;
+  });
 }
 
-export function matchesCategory(deal, category) {
-  return category === "All" || deal.category === category;
+// Fill the controls from the URL (?q=&cat=&store=&min=&signal=&sort=) so a
+// shared link re-opens the same filtered table.
+export function controlsFromUrl(doc) {
+  const p = new URLSearchParams(window.location.search);
+  const set = (id, key) => {
+    const v = p.get(key);
+    if (v !== null) doc.getElementById(id).value = v;
+  };
+  set("q", "q"); set("cat", "cat"); set("store", "store");
+  set("minpct", "min"); set("signal", "signal"); set("sort", "sort");
 }
 
-export function matchesStore(deal, store) {
-  return store === "All stores" || deal.store === store;
-}
-
-export function matchesDiscount(deal, minPct) {
-  return deal.pct >= minPct;
-}
-
-export function matchesSignal(deal, signal) {
-  return signal === "all" || deal.signal === signal;
-}
-
-export function applyFilters(deals, state) {
-  return deals.filter(
-    (d) =>
-      matchesQuery(d, state.query) &&
-      matchesCategory(d, state.category) &&
-      matchesStore(d, state.store) &&
-      matchesDiscount(d, state.minPct) &&
-      matchesSignal(d, state.signal),
-  );
-}
-
-const SIGNAL_RANK = { "NEW LOW": 0, STRONG: 1, ROUTINE: 2 };
-
-export function sortDeals(deals, key) {
-  const list = [...deals];
-  switch (key) {
-    case "pct":
-      return list.sort((a, b) => b.pct - a.pct || b.save - a.save);
-    case "price-asc":
-      return list.sort((a, b) => a.sale - b.sale);
-    case "price-desc":
-      return list.sort((a, b) => b.sale - a.sale);
-    case "newlow":
-      return list.sort(
-        (a, b) => SIGNAL_RANK[a.signal] - SIGNAL_RANK[b.signal] || b.pct - a.pct,
-      );
-    case "save":
-    default:
-      return list.sort((a, b) => b.save - a.save);
-  }
-}
-
-// Total saving if a shopper bought one of every deal in the list.
-export function totalSaving(deals) {
-  return deals.reduce((sum, d) => sum + d.save, 0);
+// Push the current filters into the URL without reloading, so the view is
+// shareable and the back button still works.
+export function pushUrl(f) {
+  const p = new URLSearchParams();
+  if (f.q) p.set("q", f.q);
+  if (f.cat) p.set("cat", f.cat);
+  if (f.store) p.set("store", f.store);
+  if (f.minpct) p.set("min", String(f.minpct));
+  if (f.signal) p.set("signal", f.signal);
+  if (f.sort && f.sort !== "save") p.set("sort", f.sort);
+  const url = p.toString() ? "?" + p.toString() : window.location.pathname;
+  window.history.replaceState(null, "", url);
 }
